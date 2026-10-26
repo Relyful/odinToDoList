@@ -8,7 +8,10 @@ module.exports = {
         static: './dist',
         watchFiles: ['src/**/*'],
       },
-    entry: './src/index.js',
+    entry: './src/index.ts',
+    resolve: {
+      extensions: ['.tsx', '.ts', '.js'],
+    },
     plugins: [
     new HtmlWebpackPlugin({
         template: './src/index.html',
@@ -23,6 +26,17 @@ module.exports = {
   },
   module: {
     rules: [
+        { 
+          test: /\.tsx?$/, 
+          loader: "ts-loader",
+          options: {
+            transpileOnly: true,
+          }
+        },
+        {
+          test: /\.js$/, 
+          loader: "source-map-loader" 
+        },
         {
             test: /\.css$/i,
             use: ['style-loader', 'css-loader']
